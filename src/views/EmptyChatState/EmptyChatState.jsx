@@ -1,14 +1,8 @@
 import './EmptyChatState.css';
-import logo from '../../assets/images/logo.png';
 
 export default function EmptyChatState() {
     return (
         <div className="ecs-root">
-            <img
-                src={logo}
-                alt="Relink Logo"
-                className="ecs-logo"
-            />
 
             <h2 className="ecs-title">
                 Pick a channel to start talking
