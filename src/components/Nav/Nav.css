@@ -1,0 +1,89 @@
+:root,
+html.theme-light {
+    --navbar-bg: #fcf9f5;
+    --navbar-border: #ede3d8;
+    --navbar-text: #5c5552;
+    --navbar-login: #a39990;
+    --navbar-login-hover: #4a4340;
+    --navbar-signup-bg: #b39ddb;
+    --navbar-signup-hover: #a28cc9;
+    --navbar-signup-text: #ffffff;
+}
+
+html.theme-dark {
+    --navbar-bg: #232529;
+    --navbar-border: #1b1c1f;
+    --navbar-text: #f2f3f5;
+    --navbar-login: #b5bac1;
+    --navbar-login-hover: #ffffff;
+    --navbar-signup-bg: #248046;
+    --navbar-signup-hover: #1a6335;
+    --navbar-signup-text: #ffffff;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 24px;
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--navbar-text);
+}
+
+.navbar-brand-section {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-logo-img {
+    height: 55px;
+    object-fit: contain;
+}
+
+.navbar-center-section {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-actions-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-login-link {
+    color: var(--navbar-login);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    transition: color 0.15s ease;
+}
+
+.navbar-login-link:hover {
+    color: var(--navbar-login-hover);
+}
+
+.navbar-signup-btn {
+    background-color: var(--navbar-signup-bg);
+    color: var(--navbar-signup-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.navbar-signup-btn:hover {
+    background-color: var(--navbar-signup-hover);
+}

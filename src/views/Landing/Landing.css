@@ -1,0 +1,275 @@
+:root,
+html.theme-light {
+    --landing-bg: #fcf9f5;
+    --landing-hero-bg: #f7f1ea;
+    --landing-overlay: rgba(92, 85, 82, 0.15);
+
+    --landing-card-bg: #ffffff;
+    --landing-card-border: #ede3d8;
+    --landing-shadow: 0 8px 24px rgba(180, 160, 140, 0.2);
+
+    --landing-title: #4a4340;
+    --landing-subtitle: #a39990;
+    --landing-description: #5c5552;
+
+    --landing-secondary-bg: #f1e9df;
+    --landing-secondary-hover: #e8ded2;
+    --landing-secondary-text: #5c5552;
+
+    --landing-cta-bg: #8d71c2;
+    --landing-cta-hover: #a28cc9;
+    --landing-cta-text: #ffffff;
+
+    --landing-border: #ede3d8;
+}
+
+html.theme-dark {
+    --landing-bg: #313338;
+    --landing-hero-bg: #313338;
+    --landing-overlay: rgba(0, 0, 0, 0.5);
+
+    --landing-card-bg: #2b2d31;
+    --landing-card-border: #1f2023;
+    --landing-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+    --landing-title: #ffffff;
+    --landing-subtitle: #b5bac1;
+    --landing-description: #dbdee1;
+
+    --landing-secondary-bg: #4e5058;
+    --landing-secondary-hover: #6d6f78;
+    --landing-secondary-text: #ffffff;
+
+    --landing-cta-bg: #248046;
+    --landing-cta-hover: #1a6335;
+    --landing-cta-text: #ffffff;
+
+    --landing-border: #1f2023;
+}
+
+.landing-page-wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+        'Segoe UI', Roboto, sans-serif;
+    background-color: var(--landing-bg);
+    transition: background-color 0.2s ease;
+}
+
+.landing-hero {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    background-color: var(--landing-hero-bg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.25rem;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.landing-hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--landing-overlay);
+    z-index: 1;
+    pointer-events: none;
+    transition: background-color 0.2s ease;
+}
+
+.landing-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 960px;
+    box-sizing: border-box;
+}
+
+.landing-content-box {
+    background: var(--landing-card-bg);
+    padding: 2.5rem;
+    border-radius: 18px;
+    box-shadow: var(--landing-shadow);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 2.25rem;
+    align-items: center;
+    border: 1px solid var(--landing-card-border);
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.landing-main-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.landing-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--landing-subtitle);
+    margin: 0 0 0.75rem 0;
+    letter-spacing: 0.04em;
+    transition: color 0.2s ease;
+}
+
+.landing-subtitle::before {
+    content: "";
+    width: 20px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--landing-cta-bg);
+}
+
+.landing-title {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.12;
+    font-weight: 700;
+    color: var(--landing-title);
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.03em;
+    transition: color 0.2s ease;
+}
+
+.landing-description {
+    font-size: 0.975rem;
+    line-height: 1.65;
+    color: var(--landing-description);
+    margin: 0 0 2rem 0;
+    max-width: 52ch;
+    transition: color 0.2s ease;
+}
+
+
+.landing-showcase-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    background-color: var(--landing-secondary-bg);
+    border: 1px solid var(--landing-border);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.landing-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.landing-highlight-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--landing-cta-bg);
+}
+
+.landing-highlight-title {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--landing-title);
+    margin-bottom: 0.15rem;
+}
+
+.landing-highlight-text {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--landing-description);
+}
+
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.landing-cta-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--landing-cta-bg);
+    color: var(--landing-cta-text);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.landing-cta-btn:hover {
+    background-color: var(--landing-cta-hover);
+}
+
+.landing-secondary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.8rem 1.35rem;
+    background-color: var(--landing-secondary-bg);
+    color: var(--landing-secondary-text);
+    border: 1px solid var(--landing-border);
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.landing-secondary-btn:hover {
+    background-color: var(--landing-secondary-hover);
+}
+
+.landing-secondary-btn:focus-visible,
+.landing-cta-btn:focus-visible {
+    outline: 2px solid var(--landing-title);
+    outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+    .landing-content-box {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-actions {
+        flex-direction: column;
+    }
+
+    .landing-cta-btn,
+    .landing-secondary-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,178 @@
+:root, html.theme-light {
+    --am-overlay: rgba(92, 85, 82, 0.5);
+    --am-bg: #fcf9f5;
+    --am-sub-bg: #f7f1ea;
+    --am-border: #ede3d8;
+    --am-text: #5c5552;
+    --am-text-strong: #4a4340;
+    --am-muted: #a39990;
+    --am-hover: #f5efe6;
+    --am-accent: #b39ddb;
+    --am-submit-bg: #b39ddb;
+    --am-submit-hover: #7e63ac;
+    --am-shadow: 0 10px 30px rgba(180, 160, 140, 0.2);
+}
+
+html.theme-dark {
+    --am-overlay: rgba(0, 0, 0, 0.7);
+    --am-bg: #313338;
+    --am-sub-bg: #2b2d31;
+    --am-border: #26272b;
+    --am-text: #dbdee1;
+    --am-text-strong: #f2f3f5;
+    --am-muted: #949ba4;
+    --am-hover: #35373c;
+    --am-accent: #5865f2;
+    --am-submit-bg: #5865f2;
+    --am-submit-hover: #4752c4;
+    --am-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.add-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--am-overlay);
+    backdrop-filter: blur(4px);
+}
+
+.add-modal-container {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--am-bg);
+    color: var(--am-text);
+    border: 1px solid var(--am-border);
+    box-shadow: var(--am-shadow);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--am-muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.add-close-btn:hover {
+    background: var(--am-hover);
+    color: var(--am-text-strong);
+}
+
+.add-title {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--am-text-strong);
+}
+
+.add-note {
+    margin: 0 0 16px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--am-sub-bg);
+    border: 1px solid var(--am-border);
+    color: var(--am-muted);
+    text-align: center;
+}
+
+.add-list {
+    max-height: 260px;
+    margin: 0 0 16px;
+    padding: 6px;
+    overflow-y: auto;
+    list-style: none;
+    border-radius: 8px;
+    background: var(--am-sub-bg);
+    border: 1px solid var(--am-border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--am-border) transparent;
+}
+
+.add-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--am-text);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.add-row:hover {
+    background: var(--am-hover);
+    color: var(--am-text-strong);
+}
+
+.add-row input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--am-accent);
+    cursor: pointer;
+}
+
+.add-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.add-cancel-btn {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--am-text);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.add-cancel-btn:hover {
+    background: var(--am-hover);
+    text-decoration: none;
+}
+
+.add-submit-btn {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--am-submit-bg);
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.add-submit-btn:hover:not(:disabled) {
+    background: var(--am-submit-hover);
+}
+
+.add-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.add-close-btn:focus-visible,
+.add-cancel-btn:focus-visible,
+.add-submit-btn:focus-visible {
+    outline: 2px solid var(--am-accent);
+    outline-offset: 1px;
+}

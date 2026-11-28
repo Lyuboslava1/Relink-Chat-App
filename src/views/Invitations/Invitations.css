@@ -1,0 +1,73 @@
+:root, html.theme-light {
+    --inv-btn-bg: #ffffff;
+    --inv-border: #ede3d8;
+    --inv-border-hover: #dcd2c4;
+    --inv-text: #5c5552;
+    --inv-text-strong: #4a4340;
+    --inv-hover-bg: #f7f1ea;
+    --inv-accent: #b39ddb;
+    --inv-shadow: 0 1px 3px 0 rgba(180, 160, 140, 0.1);
+    --inv-shadow-hover: 0 4px 6px -1px rgba(179, 157, 219, 0.15);
+}
+
+html.theme-dark {
+    --inv-btn-bg: #2f3136;
+    --inv-border: #202225;
+    --inv-border-hover: #3f4147;
+    --inv-text: #b9bbbe;
+    --inv-text-strong: #ffffff;
+    --inv-hover-bg: #35373c;
+    --inv-accent: #5865f2;
+    --inv-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+    --inv-shadow-hover: 0 4px 6px -1px rgba(88, 101, 242, 0.2);
+}
+
+.invitations-wrapper {
+    width: 100%;
+    margin: 0.5rem 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.invitations-btn {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    background-color: var(--inv-btn-bg);
+    border: 1px solid var(--inv-border);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    box-shadow: var(--inv-shadow);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.invitations-btn:hover {
+    background-color: var(--inv-hover-bg);
+    border-color: var(--inv-border-hover);
+    box-shadow: var(--inv-shadow-hover);
+    transform: translateY(-1px);
+}
+
+.invitations-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.invitations-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--inv-text);
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.invitations-btn:hover .invitations-title {
+    color: var(--inv-accent); 
+}
+
+.invitations-btn:focus-visible {
+    outline: 2px solid var(--inv-accent);
+    outline-offset: 2px;
+}

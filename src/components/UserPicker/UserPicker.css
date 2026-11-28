@@ -1,0 +1,54 @@
+:root, html.theme-light {
+    --up-chip-bg: #b39ddb;
+    --up-chip-text: #4a4340;
+}
+
+html.theme-dark {
+    --up-chip-bg: #5865f2;
+    --up-chip-text: #fff;
+}
+
+.user-picker .search-dropdown {
+    position: static;
+    margin-top: 6px;
+}
+
+.user-picker-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.user-picker-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px 3px 4px;
+    border-radius: 999px;
+    background: var(--up-chip-bg);
+    font-size: 0.85rem;
+    color: var(--up-chip-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.user-picker-chip img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-picker-chip button {
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--up-chip-text);
+    cursor: pointer;
+}
+
+.user-picker-chip button:hover {
+    opacity: 0.8;
+}

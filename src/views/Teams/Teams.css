@@ -1,0 +1,69 @@
+.tms-root {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tms-create {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 2px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--m-muted, #b5bac1);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+html.theme-light .tms-create:hover {
+    background: var(--m-hover, #e9ecef);
+    color: #2e7d32; 
+}
+
+html.theme-dark .tms-create:hover {
+    background: #35373c;
+    color: #3ba55d; 
+}
+
+.tms-create-icon {
+    display: flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px dashed;
+    border-radius: 8px;
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+html.theme-light .tms-create-icon {
+    border-color: #adb5bd;
+    color: #495057;
+}
+
+html.theme-dark .tms-create-icon {
+    border-color: #4e5058;
+    color: inherit;
+}
+
+html.theme-light .tms-create:hover .tms-create-icon {
+    border-color: #2e7d32;
+}
+
+html.theme-dark .tms-create:hover .tms-create-icon {
+    border-color: #3ba55d;
+}
+
+.tms-create:focus-visible {
+    outline: 2px solid var(--m-accent, #5865f2);
+    outline-offset: -2px;
+}

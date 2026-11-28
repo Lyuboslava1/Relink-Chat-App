@@ -1,0 +1,312 @@
+/* ==========================================
+   TextChannelsSection CSS с пълна поддръжка за теми
+   ========================================== */
+
+/* 1. Глобални променливи (Светла пастелна / Тъмна тема) */
+:root, html.theme-light {
+    --ch-search-bg: #ffffff;
+    --ch-search-text: #5c5552;
+    --ch-muted: #a39990;
+    --ch-text: #5c5552;
+    --ch-text-active: #4a4340;
+    --ch-hover: #f5efe6;
+    --ch-active: #ede3d8;
+    --ch-accent: #b39ddb;
+    --ch-danger: #f48fb1;
+    --ch-count-bg: #f7f1ea;
+    --ch-border: #ede3d8;
+}
+
+html.theme-dark {
+    --ch-search-bg: #1e1f22;
+    --ch-search-text: #dbdee1;
+    --ch-muted: #949ba4;
+    --ch-text: #949ba4;
+    --ch-text-active: #ffffff;
+    --ch-hover: #35373c;
+    --ch-active: #404249;
+    --ch-accent: #5865f2;
+    --ch-danger: #f23f42;
+    --ch-count-bg: #35373c;
+    --ch-border: #26272b;
+}
+
+/* Главният контейнер на Channels заема цялото пространство на лентата */
+.ch-root {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  background-color: transparent !important;
+}
+
+/* ---------- Търсене (Find a channel) ---------- */
+.ch-search-wrap {
+  position: relative;
+  padding: 12px 10px 8px 10px !important;
+}
+
+.ch-search-icon {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+  transform: translateY(-50%);
+  color: var(--ch-muted);
+  pointer-events: none;
+}
+
+.ch-search {
+  width: 100% !important;
+  height: 36px !important;
+  background-color: var(--ch-search-bg) !important;
+  border: 1px solid var(--ch-border) !important;
+  border-radius: 6px !important;
+  color: var(--ch-search-text) !important;
+  padding: 0 32px !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ch-search:focus {
+  box-shadow: 0 0 0 2px var(--ch-accent) !important;
+}
+
+.ch-search::placeholder {
+  color: var(--ch-muted) !important;
+}
+
+.ch-search-clear {
+  position: absolute;
+  top: 30px;
+  right: 18px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ch-muted) !important;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-search-clear:hover {
+  background: var(--ch-hover) !important;
+  color: var(--ch-text-active) !important;
+}
+
+/* ---------- Заглавие на секцията ("Text channels") ---------- */
+.ch-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 8px 4px 12px !important;
+}
+
+.ch-category {
+  background: none !important;
+  border: none !important;
+  color: var(--ch-muted) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer;
+  padding: 0 !important;
+}
+
+.ch-category:hover {
+  color: var(--ch-text-active) !important;
+}
+
+.ch-chevron {
+  transition: transform 0.15s;
+}
+
+.ch-chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+.ch-count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--ch-count-bg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: var(--ch-muted);
+}
+
+.ch-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none !important;
+  border: none !important;
+  border-radius: 4px !important;
+  color: var(--ch-muted) !important;
+  cursor: pointer;
+  padding: 4px !important;
+}
+
+.ch-add:hover {
+  background: var(--ch-hover) !important;
+  color: var(--ch-text-active) !important;
+}
+
+/* ---------- Списък с канали ---------- */
+.ch-list {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  list-style: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ch-border) transparent;
+}
+
+.ch-item {
+  position: relative;
+  margin-bottom: 2px !important;
+}
+
+.ch-item-btn {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 8px 10px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 6px !important;
+  color: var(--ch-text) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  text-align: left !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ch-item-btn:hover,
+.ch-item:hover .ch-item-btn {
+  background-color: var(--ch-hover) !important;
+  color: var(--ch-text-active) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+/* Активен канал (когато е отворен) */
+.ch-item.is-active .ch-item-btn,
+.ch-item-btn[aria-current="page"] {
+  background-color: var(--ch-active) !important;
+  color: var(--ch-text-active) !important;
+  font-weight: 600 !important;
+}
+
+.ch-hash {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ch-lock {
+  flex-shrink: 0;
+}
+
+.ch-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Канал, в който още не си влязла */
+.ch-item.is-unjoined .ch-item-btn {
+  opacity: 0.7;
+}
+
+/* Нови съобщения */
+.ch-item.has-new .ch-name {
+  font-weight: 700;
+  color: var(--ch-text-active);
+}
+
+.ch-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ch-danger);
+}
+
+/* ---------- Зареждане / празни списъци ---------- */
+.ch-state, .ch-empty {
+  padding: 12px;
+  color: var(--ch-muted);
+  font-size: 14px;
+}
+
+.ch-empty {
+  list-style: none;
+  text-align: center;
+}
+
+.ch-empty-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--ch-text-active);
+}
+
+.ch-empty-text {
+  margin: 0;
+}
+
+/* Unread message count beside each channel name. */
+.ch-unread-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: #e53945;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.ch-item.has-new .ch-name {
+    font-weight: 700;
+}
+
+/* Премахване на случайни псевдоелементни овърлеи при hover */
+.ch-item::before,
+.ch-item::after,
+.ch-item:hover::before,
+.ch-item:hover::after,
+.ch-item-btn::before,
+.ch-item-btn::after,
+.ch-item-btn:hover::before,
+.ch-item-btn:hover::after {
+  content: none !important;
+  display: none !important;
+}

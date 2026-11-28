@@ -1,0 +1,254 @@
+:root,
+html.theme-light {
+    --register-bg: #fcf9f5;
+    --register-card-bg: #ffffff;
+    --register-card-border: #ede3d8;
+    --register-shadow: 0 8px 24px rgba(180, 160, 140, 0.2);
+
+    --register-title: #4a4340;
+    --register-label: #a39990;
+
+    --register-input-bg: #fcf9f5;
+    --register-input-text: #5c5552;
+    --register-input-border: #ede3d8;
+    --register-input-hover: #d8cbbb;
+    --register-input-focus: #b39ddb;
+
+    --register-submit-bg: #8d71c2;
+    --register-submit-hover: #a28cc9;
+    --register-submit-text: #ffffff;
+    --register-submit-disabled: #d8d0df;
+
+    --register-link: #8f79b8;
+    --register-link-hover: #705b99;
+}
+
+html.theme-dark {
+    --register-bg: #313338;
+    --register-card-bg: #2b2d31;
+    --register-card-border: #1f2023;
+    --register-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+    --register-title: #ffffff;
+    --register-label: #b5bac1;
+
+    --register-input-bg: #1e1f22;
+    --register-input-text: #dbdee1;
+    --register-input-border: #202225;
+    --register-input-hover: #404249;
+    --register-input-focus: #80848e;
+
+    --register-submit-bg: #248046;
+    --register-submit-hover: #1a6335;
+    --register-submit-text: #ffffff;
+    --register-submit-disabled: #4f545c;
+
+    --register-link: #b5bac1;
+    --register-link-hover: #ffffff;
+}
+
+
+.register-page-wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--register-bg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+        'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.register-main {
+    background: var(--register-card-bg);
+    padding: 2.25rem 2.25rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: var(--register-shadow);
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+    margin: auto;
+    border: 1px solid var(--register-card-border);
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+
+.auth-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--register-card-border);
+}
+
+.auth-back-btn,
+.register-alt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--register-link);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-back-btn:hover,
+.register-alt-link:hover {
+    color: var(--register-link-hover);
+    text-decoration: underline;
+}
+
+.register-header-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    margin-bottom: 1.75rem;
+}
+
+.register-logo {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin: 0;
+    display: block;
+}
+
+.register-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--register-title);
+    margin: 0 0 0.2rem 0;
+    letter-spacing: -0.025em;
+    transition: color 0.2s ease;
+}
+
+.register-subtitle {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--register-label);
+    transition: color 0.2s ease;
+}
+
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+}
+
+.register-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.register-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--register-label);
+    transition: color 0.2s ease;
+}
+
+.register-input-wrapper {
+    width: 100%;
+}
+
+.register-input {
+    width: 100%;
+    padding: 10px 13px;
+    background-color: var(--register-input-bg);
+    border: 1px solid var(--register-input-border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--register-input-text);
+    box-sizing: border-box;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.register-input::placeholder {
+    color: var(--register-label);
+    opacity: 0.8;
+}
+
+.register-input:hover {
+    border-color: var(--register-input-hover);
+}
+
+.register-input:focus {
+    outline: none;
+    border-color: var(--register-input-focus);
+    box-shadow: 0 0 0 2px var(--register-input-focus);
+}
+
+.register-submit-wrapper {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.register-submit-btn {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--register-submit-bg);
+    color: var(--register-submit-text);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.register-submit-btn:hover:not(:disabled) {
+    background-color: var(--register-submit-hover);
+}
+
+.register-submit-btn:active:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+}
+
+.register-submit-btn:disabled {
+    background-color: var(--register-submit-disabled);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.register-submit-btn:focus-visible,
+.auth-back-btn:focus-visible,
+.register-alt-link:focus-visible {
+    outline: 2px solid var(--register-input-focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+    .register-main {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .register-row {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,247 @@
+html, body, #root {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+    box-sizing: border-box;
+}
+
+:root, html.theme-light {
+    --notif-bg: #fcf9f5;
+    --notif-card-bg: #ffffff;
+    --notif-item-bg: #f7f1ea;
+    --notif-border: #ede3d8;
+    --notif-text: #5c5552;
+    --notif-text-strong: #4a4340;
+    --notif-muted: #a39990;
+    --notif-user: #7c6fcd;
+    --notif-team: #4a4340;
+    --notif-accent: #b39ddb;
+    --notif-success: #57ab5a;
+    --notif-success-hover: #468c48;
+    --notif-danger: #f48fb1;
+    --notif-danger-hover: #e27da1;
+    --notif-shadow: 0 4px 6px rgba(180, 160, 140, 0.15);
+}
+
+html.theme-dark {
+    --notif-bg: #36393f;
+    --notif-card-bg: #2f3136;
+    --notif-item-bg: #202225;
+    --notif-border: #202225;
+    --notif-text: #dcddde;
+    --notif-text-strong: #ffffff;
+    --notif-muted: #b9bbbe;
+    --notif-user: #00b0f4;
+    --notif-team: #ffffff;
+    --notif-accent: #5865f2;
+    --notif-success: #3ba55d;
+    --notif-success-hover: #2d8046;
+    --notif-danger: #ed4245;
+    --notif-danger-hover: #c03537;
+    --notif-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.notifications-layout-wrapper {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    min-height: 0;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden; 
+    background: var(--home-bg, #f5efe6);
+    color: var(--notif-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.notifications-content-area {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 24px;
+    overflow-y: auto; 
+    overflow-x: hidden;
+    background: var(--home-main-bg, #ffffff);
+    border: 1px solid var(--home-border, rgba(180, 160, 140, 0.25));
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.notifications-main-container {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    padding-bottom: 2rem;
+}
+
+.notifications-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--notif-text-strong);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+}
+
+.notifications-section {
+    background: var(--notif-card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--notif-shadow);
+    border: 1px solid var(--notif-border);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notifications-columns-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .notifications-columns-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.notifications-column {
+    background: var(--notif-card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--notif-shadow);
+    border: 1px solid var(--notif-border);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notifications-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.notification-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: var(--notif-item-bg);
+    border-radius: 8px;
+    gap: 1rem;
+    border-left: 4px solid var(--notif-accent);
+    transition: background-color 0.2s ease;
+}
+
+.notification-card:hover {
+    background-color: var(--notif-border);
+}
+
+.accepted-card {
+    border-left-color: var(--notif-success);
+}
+
+.rejected-card {
+    border-left-color: var(--notif-danger);
+}
+
+.notification-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.notification-message {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--notif-text-strong);
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.notification-meta {
+    font-size: 0.825rem;
+    color: var(--notif-muted);
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.highlight-user {
+    color: var(--notif-user);
+    font-weight: 500;
+}
+
+.team-highlight {
+    color: var(--notif-team);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.notifications-empty {
+    color: var(--notif-muted);
+    font-size: 0.925rem;
+    text-align: center;
+    padding: 1rem 0;
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.notification-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.notification-btn:active {
+    transform: scale(0.96);
+}
+
+.accept-btn {
+    background-color: var(--notif-success);
+    color: #ffffff;
+}
+
+.accept-btn:hover {
+    background-color: var(--notif-success-hover);
+}
+
+.reject-btn {
+    background-color: var(--notif-danger);
+    color: #ffffff;
+}
+
+.reject-btn:hover {
+    background-color: var(--notif-danger-hover);
+}
+
+.notification-btn:focus-visible {
+    outline: 2px solid var(--notif-accent);
+    outline-offset: 1px;
+}
+

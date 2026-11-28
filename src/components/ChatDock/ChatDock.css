@@ -1,0 +1,192 @@
+:root, html.theme-light {
+    --cd-bg: #f7f1ea;
+    --cd-border: #ede3d8;
+    --cd-head-bg: #ffffff;
+    --cd-head-border: #e6dcd0;
+    --cd-head-hover: #f5efe6;
+    --cd-text: #5c5552;
+    --cd-text-active: #4a4340;
+    --cd-muted: #a39990;
+    --cd-avatar-bg: #ede3d8;
+    --cd-accent: #b39ddb;
+    --cd-danger: #f48fb1;
+    --cd-danger-hover: rgba(244, 143, 177, 0.15);
+}
+
+html.theme-dark {
+    --cd-bg: #2b2d31;
+    --cd-border: #26272b;
+    --cd-head-bg: #313338;
+    --cd-head-border: #3f4147;
+    --cd-head-hover: #383a40;
+    --cd-text: #dbdee1;
+    --cd-text-active: #fff;
+    --cd-muted: #949ba4;
+    --cd-avatar-bg: #41434a;
+    --cd-accent: #5865f2;
+    --cd-danger: #ed4245;
+    --cd-danger-hover: rgba(242, 63, 66, 0.16);
+}
+
+.chat-dock {
+    position: relative;
+    z-index: 5; 
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    background: var(--cd-bg);
+    border-top: 1px solid var(--cd-border);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cd-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cd-border) transparent;
+}
+
+.chat-dock button {
+    background: transparent !important;
+    border: 0;
+    box-shadow: none;
+    font-family: inherit;
+    text-transform: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.cd-head {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    max-width: 220px;
+    height: 38px;
+    padding-right: 4px;
+    border: 1px solid var(--cd-head-border);
+    border-radius: 999px;
+    background: var(--cd-head-bg);
+    color: var(--cd-text);
+    cursor: grab;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.cd-head:hover {
+    background: var(--cd-head-hover);
+}
+
+.cd-head.has-unread {
+    border-color: var(--cd-danger);
+}
+
+.cd-open {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 6px 0 5px;
+    border-radius: 999px;
+    color: inherit;
+    font-size: 0.875rem;
+}
+
+.cd-avatar {
+    display: flex;
+    flex: 0 0 26px;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--cd-avatar-bg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cd-text-active);
+    overflow: hidden;
+}
+
+.cd-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cd-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cd-head.has-unread .cd-name {
+    font-weight: 600;
+    color: var(--cd-text-active);
+}
+
+.cd-badge {
+    flex: 0 0 auto;
+    min-width: 18px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--cd-danger);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    color: #fff;
+}
+
+.chat-dock .cd-close {
+    display: flex;
+    flex: 0 0 22px;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--cd-muted);
+    font-size: 1rem;
+    line-height: 1;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chat-dock .cd-close:hover {
+    background: var(--cd-danger-hover) !important;
+    color: var(--cd-danger);
+}
+
+.cd-open:focus-visible,
+.chat-dock .cd-close:focus-visible {
+    outline: 2px solid var(--cd-accent);
+    outline-offset: 1px;
+}
+
+.cd-head.is-over {
+    border-color: var(--cd-accent);
+    background: var(--cd-head-hover);
+}
+
+.cd-head.is-pulsing {
+    animation: cd-pulse 0.7s ease-out 2;
+}
+
+@keyframes cd-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(244, 143, 177, 0.7); }
+    100% { box-shadow: 0 0 0 10px rgba(244, 143, 177, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cd-head.is-pulsing {
+        animation: none;
+    }
+}

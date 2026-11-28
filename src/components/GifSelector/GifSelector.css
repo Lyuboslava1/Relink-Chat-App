@@ -1,0 +1,106 @@
+:root, html.theme-light {
+    --gif-bg: #fcf9f5;
+    --gif-border: #ede3d8;
+    --gif-input-bg: #ffffff;
+    --gif-input-text: #5c5552;
+    --gif-placeholder: #a39990;
+    --gif-accent: #b39ddb;
+    --gif-item-bg: #f7f1ea;
+    --gif-scrollbar: #dcd2c4;
+    --gif-shadow: 0 10px 30px rgba(180, 160, 140, 0.2);
+}
+
+html.theme-dark {
+    --gif-bg: #0f172a;
+    --gif-border: #1e293b;
+    --gif-input-bg: #020617;
+    --gif-input-text: #f8fafc;
+    --gif-placeholder: #64748b;
+    --gif-accent: #38bdf8;
+    --gif-item-bg: #1e293b;
+    --gif-scrollbar: #334155;
+    --gif-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+}
+
+.gif-selector-wrapper {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--gif-bg); 
+    border: 1px solid var(--gif-border); 
+    border-radius: 12px;
+    padding: 12px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: var(--gif-shadow);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gif-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    background-color: var(--gif-input-bg); 
+    border: 1px solid var(--gif-border);
+    border-radius: 6px;
+    color: var(--gif-input-text); 
+    outline: none;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.gif-search-input::placeholder {
+    color: var(--gif-placeholder);
+}
+
+.gif-search-input:focus {
+    background-color: var(--gif-bg);
+    border-color: var(--gif-accent); 
+    box-shadow: 0 0 0 2px rgba(179, 157, 219, 0.25);
+}
+
+.gif-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gif-scrollbar) transparent;
+}
+
+.gif-results-grid::-webkit-scrollbar {
+    width: 4px;
+}
+
+.gif-results-grid::-webkit-scrollbar-thumb {
+    background-color: var(--gif-scrollbar); 
+    border-radius: 4px;
+}
+
+.gif-item-container {
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--gif-item-bg);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gif-border);
+}
+
+.gif-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.gif-thumbnail:hover {
+    transform: scale(1.03);
+    opacity: 0.85;
+}

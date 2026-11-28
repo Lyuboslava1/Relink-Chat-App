@@ -1,0 +1,65 @@
+# Environment variables
+.env
+.env.local
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Firebase
+.firebase/
+firebase-debug.log*
+
+# Cloudflare worker
+.wrangler/
+
+# AI инструменти
+.agents/
+.claude/
+skills-lock.json
+
+.agents/
+.claude/
+skills-lock.json
+.agents/
+.claude/
+skills-lock.json
+
+node_modules
+functions/node_modules
+functions/ai-worker/node_modules
+.env
+.env.*
+dist
+
+node_modules
+functions/node_modules
+functions/ai-worker/node_modules
+.env
+.env.*
+dist
+
+**/node_modules/
+**/.wrangler/

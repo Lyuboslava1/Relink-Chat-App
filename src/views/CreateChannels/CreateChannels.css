@@ -1,0 +1,150 @@
+.create-channel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+    animation: createChannelIn 0.15s ease-out;
+}
+
+.create-channel-modal-box {
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #313338;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    color: #f2f3f5;
+}
+
+.create-channel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 20px 20px 4px;
+}
+
+.create-channel-heading { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.create-channel-sub { margin: 4px 0 0; font-size: 0.875rem; color: #949ba4; }
+
+.create-channel-close-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #b5bac1;
+    cursor: pointer;
+}
+
+.create-channel-close-btn:hover { background: #3f4147; color: #fff; }
+
+.create-channel-body { padding: 16px 20px 20px; }
+
+.create-channel-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #b5bac1;
+}
+
+.create-channel-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: #1e1f22;
+    transition: border-color 0.15s;
+}
+
+.create-channel-input-wrap:hover { border-color: #111214; }
+.create-channel-input-wrap:focus-within { border-color: #5865f2; }
+
+.create-channel-hash { font-size: 1.25rem; line-height: 1; color: #80848e; }
+
+.create-channel-input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.95rem;
+    color: #dbdee1;
+}
+
+.create-channel-input:focus { outline: none; }
+.create-channel-input::placeholder { color: #80848e; }
+
+.create-channel-input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #1e1f22 inset;
+    -webkit-text-fill-color: #dbdee1;
+}
+
+.create-channel-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #80848e;
+}
+
+.create-channel-meta .is-bad { color: #f23f42; }
+
+.create-channel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #2b2d31;
+}
+
+.create-channel-cancel-btn {
+    padding: 8px 14px;
+    border: 0;
+    background: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #dbdee1;
+    cursor: pointer;
+}
+
+.create-channel-cancel-btn:hover { text-decoration: underline; }
+
+.create-channel-submit-btn {
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 4px;
+    background: #5865f2;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.create-channel-submit-btn:hover:not(:disabled) { background: #4752c4; }
+.create-channel-submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.create-channel-close-btn:focus-visible,
+.create-channel-cancel-btn:focus-visible,
+.create-channel-submit-btn:focus-visible {
+    outline: 2px solid #5865f2;
+    outline-offset: 2px;
+}
+
+@keyframes createChannelIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
