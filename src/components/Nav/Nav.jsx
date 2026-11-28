@@ -11,7 +11,7 @@ export function Nav() {
             <div className="navbar-brand-section">
                 <NavLink to={user ? "/home" : "/"} className="navbar-logo-link">
                     <img
-                        src="/images/logo.png" 
+                        src="./images/logo.png" 
                         alt="Logo"
                         className="navbar-logo-img"
                     />
