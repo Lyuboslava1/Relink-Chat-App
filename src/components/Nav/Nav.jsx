@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { AppContext } from "../../state/app.context";
+import logo from "../../assets/logo.png";
 import './Nav.css';
 
 export function Nav() {
@@ -11,7 +12,7 @@ export function Nav() {
             <div className="navbar-brand-section">
                 <NavLink to={user ? "/home" : "/"} className="navbar-logo-link">
                     <img
-                        src="images/logo.png" 
+                        src={logo} 
                         alt="Logo"
                         className="navbar-logo-img"
                     />
