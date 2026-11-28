@@ -124,5 +124,4 @@ Supported AI Actions
 
 💻 Frontend Developer
 
-HTML • CSS • JavaScript • React# Relink-Chat-App
-# Relink-Chat-App
+HTML • CSS • JavaScript • React
